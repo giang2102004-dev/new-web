@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disclosure registry · GreenCompute</title>
+<meta name="theme-color" content="#1e6135">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+body { background: radial-gradient(1000px 520px at 90% -10%, #e2eef6 0, transparent 60%), radial-gradient(900px 500px at 5% 0%, #e2f2dd 0, transparent 60%), var(--mist); }
+.hubs { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px; }
+.map { flex: 999 1 560px; position: relative; border-radius: 24px; overflow: hidden; min-height: 380px; background: #bfe0ef; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pin { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 0; padding: 0; background: transparent; display: grid; place-items: center; cursor: pointer; }
+.pin span { position: absolute; border-radius: 50%; }
+.pin .core { position: relative; width: 18px; height: 18px; box-shadow: 0 0 0 4px #fff; }
+.pin .ping { width: 26px; height: 26px; animation: ping 2.2s ease-out infinite; }
+.pin[aria-pressed="true"] .core { box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--g-900); }
+@keyframes ping { 0% { transform: scale(.6); opacity: .7; } 100% { transform: scale(2.2); opacity: 0; } }
+.hubcards { flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px; }
+.hub { text-align: left; border: 0; border-radius: 22px; padding: 20px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; transition: transform .2s, box-shadow .25s; }
+.hub:hover { transform: translateY(-2px); }
+.hub[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--g-800), 0 16px 30px -20px rgba(18, 63, 34, .5); }
+.hub .big { font-family: var(--display); font-weight: 500; font-size: 22px; white-space: nowrap; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; align-items: center; }
+.filters .chip { border-radius: 999px; padding: 10px 18px; background: #fff; }
+.filters .chip[aria-pressed="true"] { background: var(--g-800); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 14px; margin-top: 14px; }
+.fcard { background: #fff; border-radius: 22px; padding: 20px; box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; }
+.fcard dl { margin: 14px 0 0; }
+.fcard dl div { display: grid; grid-template-columns: 14px minmax(0, 8.5em) minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 8px 0; border-top: 1px solid #edf3eb; font-size: 14px; }
+.fcard dt { color: var(--muted); }
+.fcard dd { margin: 0; font-weight: 600; }
+.dot { width: 10px; height: 10px; border-radius: 50%; align-self: center; }
+</style>
+</head>
+<body data-page="registry">
+<header id="site-header"></header>
+<main class="wrap">
+  <div class="page-head r">
+    <p class="eyebrow" data-t>Facility disclosure gap tracker</p>
+    <h1 class="display" data-t>None of nine major data centres publishes its site-level water use</h1>
+    <p class="lead" data-t>What nine major Indonesian data centres publicly disclose about energy, water and emissions (report Section 3.6). The app does not score real facilities, because the data the score needs are not public.</p>
+  </div>
+
+  <div class="kpis r" style="margin-top:28px;animation-delay:.1s">
+    <div class="kpi"><b>9</b><span data-t>Facilities reviewed</span></div>
+    <div class="kpi"><b style="color:var(--red)">0 / 9</b><span data-t>Publish site-level operating WUE</span></div>
+    <div class="kpi"><b style="color:var(--red)">0 / 9</b><span data-t>Publish site-level Scope 2</span></div>
+    <div class="kpi"><b style="color:var(--amber)">1 / 9</b><span data-t>Operating PUE found (via media)</span></div>
+  </div>
+
+  <section class="hubs r" style="animation-delay:.18s" aria-label="Grid and water-stress hubs" data-t-aria>
+    <div class="map">
+      <svg viewBox="0 0 720 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ef"/><stop offset="1" stop-color="#9fcde6"/></linearGradient></defs>
+        <rect width="720" height="380" fill="url(#sea)"/>
+        <g stroke="#b2d8ea" stroke-width="1.2" fill="none"><path d="M0 60 Q180 40 360 60 T720 60"/><path d="M0 120 Q180 100 360 120 T720 120"/><path d="M0 180 Q180 160 360 180 T720 180"/><path d="M0 240 Q180 220 360 240 T720 240"/><path d="M0 300 Q180 280 360 300 T720 300"/></g>
+        <path d="M-20 40 C60 30 140 70 210 120 C260 160 300 200 320 230 C290 240 250 226 220 200 C160 150 90 110 -20 96Z" fill="#a5d6a2"/>
+        <path d="M200 300 C260 280 340 288 420 284 C500 280 580 290 660 302 C700 310 720 318 740 324 L740 350 C680 346 600 342 520 344 C430 346 340 346 260 340 C220 336 196 322 200 300Z" fill="#74c07c"/>
+        <path d="M220 312 C300 300 420 304 520 302 C600 300 660 310 700 318" stroke="#5aab66" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <g fill="#a5d6a2"><ellipse cx="350" cy="98" rx="16" ry="8"/><ellipse cx="378" cy="110" rx="9" ry="5"/><ellipse cx="336" cy="118" rx="7" ry="4"/><ellipse cx="402" cy="92" rx="6" ry="4"/></g>
+        <text x="40" y="70" font-family="Figtree, sans-serif" font-size="14" font-weight="600" fill="#2f5f40">Sumatra</text>
+        <text x="520" y="336" font-family="Figtree, sans-serif" font-size="14" font-weight="600" fill="#2f5f40">Java</text>
+        <text x="372" y="140" font-family="Figtree, sans-serif" font-size="13" font-weight="600" fill="#2f5f40">Riau Islands</text>
+      </svg>
+      <button type="button" class="pin" data-h="bat" style="left:48.6%;top:25.8%" aria-label="Batam: 975 g CO₂ per kWh, high water stress" data-t-aria><span class="ping" style="background:#e9713a"></span><span class="core" style="background:#e9713a"></span></button>
+      <button type="button" class="pin" data-h="jam" style="left:34.5%;top:79%" aria-label="Greater Jakarta: JAMALI grid, 870 g CO₂ per kWh" data-t-aria><span class="ping" style="background:#1e6135;animation-delay:1.1s"></span><span class="core" style="background:#1e6135"></span></button>
+      <div style="position:absolute;left:16px;top:16px;background:rgba(255,255,255,.96);border-radius:14px;padding:10px 14px;max-width:260px">
+        <p style="font-weight:700;font-size:15px" data-t>Indonesian grid and water-stress hubs</p>
+        <p class="muted" style="font-size:13px;margin-top:2px" data-t>Tap a pin or hub card to filter the facilities below.</p>
+      </div>
+    </div>
+    <div class="hubcards">
+      <button type="button" class="hub" data-h="bat"><span style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><b style="font-size:16px" data-t>Batam / Riau Islands</b><span class="big" style="color:#b5521f">975 g</span></span><span class="muted" style="display:block;font-size:14px;margin-top:6px" data-t>gCO₂/kWh grid factor. High water stress: no large rivers, rainwater reservoirs only.</span><span style="display:block;font-size:13px;font-weight:700;margin-top:10px;color:#b5521f" data-t>3 facilities</span></button>
+      <button type="button" class="hub" data-h="jam"><span style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><b style="font-size:16px" data-t>Greater Jakarta / West Java</b><span class="big" style="color:var(--g-800)">870 g</span></span><span class="muted" style="display:block;font-size:14px;margin-top:6px" data-t>gCO₂/kWh on the JAMALI grid (Java–Madura–Bali).</span><span style="display:block;font-size:13px;font-weight:700;margin-top:10px;color:var(--g-800)" data-t>6 facilities</span></button>
+    </div>
+  </section>
+
+  <div class="filters r" style="animation-delay:.24s" role="group" aria-label="Filter by hub" data-t-aria>
+    <button type="button" class="chip" data-h="all" data-t>All hubs</button>
+    <button type="button" class="chip" data-h="jam" data-t>Greater Jakarta (JAMALI)</button>
+    <button type="button" class="chip" data-h="bat" data-t>Batam</button>
+    <p class="muted" style="font-size:14px;margin-left:6px" id="count"></p>
+  </div>
+  <div class="cards r" id="cards" style="animation-delay:.3s"></div>
+  <p class="muted" style="font-size:13px;margin-top:14px"><span data-t>“Undisclosed” means no public figure was found, not that the operator lacks the data. LB = location-based, MB = market-based.</span> <span style="color:var(--ok);font-weight:700">●</span> <span data-t>published</span> <span style="color:#c98a1a;font-weight:700">●</span> <span data-t>partial or design target</span> <span style="color:#9aa89c;font-weight:700">○</span> <span data-t>undisclosed</span></p>
+
+  <section class="mint r" style="margin-top:28px;animation-delay:.36s">
+    <h2 class="display" style="font-size:20px" data-t>What the tracker shows</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin-top:16px">
+      <div class="card" style="padding:18px;box-shadow:none"><p style="font-weight:700" data-t>Design targets replace operating results</p><p style="font-size:14px;color:#3d4d42;margin-top:6px" data-t>Three facilities publish a design PUE (1.25–1.41), and only JK1's operating PUE surfaced, at about 3.02 while filling.</p></div>
+      <div class="card" style="padding:18px;box-shadow:none"><p style="font-weight:700" data-t>Water is the darkest metric</p><p style="font-size:14px;color:#3d4d42;margin-top:6px" data-t>No facility publishes site WUE, even in Batam.</p></div>
+      <div class="card" style="padding:18px;box-shadow:none"><p style="font-weight:700" data-t>Indonesian sites hide inside group totals</p><p style="font-size:14px;color:#3d4d42;margin-top:6px" data-t>PDG and DCI report Scope 2 only for the whole company or portfolio.</p></div>
+      <div class="card" style="padding:18px;box-shadow:none"><p style="font-weight:700" data-t>A regional template exists</p><p style="font-size:14px;color:#3d4d42;margin-top:6px" data-t>The ASEAN Guide for Sustainable Data Centre Development (Dec 2025) calls for an ASEAN-level registry of PUE, WUE and renewable share.</p></div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+
+<script>
+(function () {
+  var t = function (s, v) { return window.GC ? GC.t(s, v) : s; };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var U = 'Undisclosed';
+  var DC = [
+    { n: 'JK1 (Equinix)', loc: 'Jakarta', hub: 'jam', pue: ['p', 'Design 1.41; operating about 3.02 during ramp-up'], wue: ['u', U], s2: ['u', U], re: ['p', '100% RECs'], wat: ['u', U], src: 'Equinix (2025); Katadata (10 Nov 2026)' },
+    { n: 'JC2 (Princeton Digital Group)', loc: 'Cibitung, Bekasi', hub: 'jam', pue: ['u', U], wue: ['u', U], s2: ['p', 'Portfolio only: 409,787 t / 0 t'], re: ['p', 'PLN RECs (Kamojang); biomass option'], wat: ['u', U], src: 'PDG (2026); DatacenterDynamics (2023)' },
+    { n: 'CGK Campus (Digital Edge)', loc: 'GIIC, Bekasi', hub: 'jam', pue: ['p', 'Target 1.25 (design)'], wue: ['u', U], s2: ['u', 'Not yet operating'], re: ['p', '“Renewable integration”, unquantified'], wat: ['y', 'Recycled water systems'], src: 'Investment Monitor (2026)' },
+    { n: 'Cikarang AI Campus (Edgnex / DAMAC)', loc: 'GIIC, Bekasi', hub: 'jam', pue: ['p', 'Target 1.32 (design)'], wue: ['u', U], s2: ['u', 'Not yet operating'], re: ['u', U], wat: ['u', U], src: 'DatacenterDynamics (2025a); KPMG (2026)' },
+    { n: 'DCI Indonesia', loc: 'Cibitung / Karawang', hub: 'jam', pue: ['u', U], wue: ['u', U], s2: ['p', 'Company total only'], re: ['p', 'RECs for 22,800 MWh (company says about 10% of emissions offset)'], wat: ['u', U], src: 'SustainabilityReports (2025)' },
+    { n: 'Jakarta 3 (NTT DATA)', loc: 'Bekasi', hub: 'jam', pue: ['u', U], wue: ['u', U], s2: ['u', U], re: ['u', U], wat: ['u', U], src: 'No public figures found' },
+    { n: 'BTM-1 (NeutraDC Nxera)', loc: 'Kabil, Batam', hub: 'bat', pue: ['u', U], wue: ['u', U], s2: ['u', U], re: ['p', '“Backed by renewables”, unquantified'], wat: ['y', 'Up to about 3 million L/day reported'], src: 'Katadata (n.d.); DatacenterDynamics (2025b)' },
+    { n: 'Nongsa campus (DayOne)', loc: 'Nongsa, Batam', hub: 'bat', pue: ['u', U], wue: ['u', U], s2: ['u', U], re: ['u', U], wat: ['y', 'Own desalination plant required by BP Batam'], src: 'Antara (2026)' },
+    { n: 'Golden Digital Gateway', loc: 'Nongsa, Batam', hub: 'bat', pue: ['u', U], wue: ['u', U], s2: ['u', U], re: ['u', U], wat: ['u', U], src: 'No public figures found' }
+  ];
+  var COLS = [['pue', 'PUE'], ['wue', 'WUE'], ['s2', 'Site Scope 2 (LB / MB)'], ['re', 'Renewable claim basis'], ['wat', 'Water source']];
+  var dot = function (k) { return k === 'y' ? 'background:#3f9e48' : k === 'p' ? 'background:#e0a032' : 'background:#fff;box-shadow:inset 0 0 0 2px #c9d6c6'; };
+  var hub = 'all';
+  function render() {
+    var list = DC.filter(function (d) { return hub === 'all' || d.hub === hub; });
+    document.querySelectorAll('[data-h]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.h === hub)); });
+    document.getElementById('count').textContent = t(list.length === 1 ? '{n} facility shown' : '{n} facilities shown', { n: list.length });
+    document.getElementById('cards').innerHTML = list.map(function (d) {
+      var j = d.hub === 'jam';
+      return '<article class="fcard"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><h3 style="font-size:17px">' + esc(d.n) + '</h3><p class="muted" style="font-size:13.5px;margin-top:2px">' + esc(d.loc) + '</p></div>' +
+        '<span class="tag" style="font-size:12px;color:' + (j ? '#1e6135' : '#b5521f') + ';background:' + (j ? '#e3f2df' : '#fbe6da') + '">' + (j ? 'JAMALI · 870 g' : 'Batam · 975 g') + '</span></div><dl>' +
+        COLS.map(function (c) { return '<div><span class="dot" style="' + dot(d[c[0]][0]) + '"></span><dt>' + esc(t(c[1])) + '</dt><dd>' + esc(t(d[c[0]][1])) + '</dd></div>'; }).join('') +
+        '</dl><p class="muted" style="font-size:12.5px;margin-top:auto;padding-top:10px">' + esc(t('Sources')) + ': ' + esc(t(d.src)) + '</p></article>';
+    }).join('');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-h]'); if (!b) return;
+    var h = b.dataset.h; hub = (hub === h && h !== 'all') ? 'all' : h; render();
+  });
+  document.addEventListener('gc:lang', render);
+  render();
+})();
+</script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
