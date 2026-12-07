@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GreenCompute Indonesia</title>
+<meta name="description" content="Measure the electricity, emissions and cooling water of Indonesia's AI data-centre pipeline. Simulator, facility scorer and disclosure registry for Net Zero 2060.">
+<meta name="theme-color" content="#1e6135">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* Landing page only */
+.hero { position: relative; text-align: center; padding-top: 56px; }
+.hero .contours { position: absolute; left: 0; top: 10px; width: 100%; height: 420px; pointer-events: none; opacity: .55; }
+.hero h1 { position: relative; font-size: clamp(34px, 4.7vw, 56px); max-width: 15ch; margin: 0 auto; }
+.hero .lead { position: relative; font-size: 19px; color: var(--muted); max-width: 52ch; margin: 20px auto 28px; }
+.hero .ctas { position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.hint { position: relative; margin-top: 44px; font-size: 14px; font-weight: 700; color: var(--g-700); }
+.trio { position: relative; margin-top: 4px; display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 12px; padding-top: 64px; }
+.panel { position: relative; border-radius: 22px; overflow: hidden; height: 470px; box-shadow: 0 30px 60px -40px rgba(18, 63, 34, .5); }
+.panel svg { display: block; width: 100%; height: 100%; }
+.fade { transition: opacity 1.1s ease, transform 1.1s ease; }
+.sky-stop { transition: stop-color 1.2s; }
+.labels { position: absolute; left: 18px; top: 18px; max-width: calc(50% - 190px); min-width: 210px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; }
+.labels span { border-radius: 14px; padding: 8px 14px; font-size: 14px; font-weight: 600; line-height: 1.35; }
+.batam-card { position: absolute; left: 16px; right: 16px; bottom: 16px; background: #fff; border-radius: 16px; padding: 12px 14px; text-align: left; }
+.hero-phone { position: absolute; left: 50%; top: 0; width: 312px; transform: translateX(-50%); z-index: 2; text-align: left; animation: phoneup 1.1s .75s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes phoneup { from { opacity: 0; transform: translate(-50%, 110px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes sunup { from { transform: translateY(70px); } to { transform: none; } }
+@keyframes drift { 0% { transform: translate(0, 0) scale(.6); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(46px, -90px) scale(1.4); opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.smoke { animation: drift 5.5s linear infinite; transform-box: fill-box; transform-origin: center; }
+.blade { animation: spin 4s linear infinite; transform-box: fill-box; transform-origin: center; }
+.scn { display: flex; gap: 8px; padding: 10px 14px 0; }
+.scn button { flex: 1; border: 0; border-radius: 22px 22px 0 0; padding: 10px 4px 12px; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; min-height: 44px; transition: background .3s; }
+.scn button[aria-pressed="true"] { background: var(--g-100); }
+.scn button i { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; font: 500 16px var(--display); font-style: normal; transition: box-shadow .3s; }
+.scn button[aria-pressed="true"] i { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--c); }
+.scn button span { font-size: 12px; font-weight: 700; }
+.mini { background: #f3f7f2; border-radius: 16px; }
+.feature { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 56px; align-items: center; max-width: 1000px; margin: 120px auto 0; }
+.feature h3 { font-family: var(--display); font-weight: 500; font-size: 24px; letter-spacing: -0.02em; line-height: 1.25; }
+.feature p { font-size: 17px; color: var(--muted); margin-top: 14px; }
+.glow { position: absolute; width: 380px; height: 380px; border-radius: 50%; top: 60px; }
+.stat svg { display: block; margin: 0 auto; }
+.stat b { display: block; font-family: var(--display); font-weight: 500; font-size: 34px; letter-spacing: -0.03em; margin-top: 12px; }
+.stat p { font-size: 16px; color: #3d4d42; margin-top: 6px; }
+.row-link { display: flex; align-items: center; gap: 16px; background: #fff; border-radius: 16px; padding: 16px 18px; text-decoration: none; color: var(--ink); transition: transform .25s, box-shadow .25s; }
+.row-link:hover { color: var(--ink); transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(18, 63, 34, .4); }
+.row-link .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+.banner { position: relative; border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, #d6eed6 0, #e7f4e4 60%); min-height: 470px; display: flex; flex-wrap: wrap; }
+.banner > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (max-width: 860px) {
+  .trio { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
+  .trio .side { display: none; }
+  .hero-phone { position: relative; left: auto; transform: none; margin: -150px auto 0; animation: none; }
+  .labels { max-width: none; }
+}
+</style>
+</head>
+<body data-page="home">
+<header id="site-header"></header>
+
+<main>
+<section class="hero wrap" id="top">
+  <svg class="contours" aria-hidden="true" viewBox="0 0 1180 420" preserveAspectRatio="none"><g fill="none" stroke="#cfe6cc" stroke-width="1.2"><path d="M-20 300 C160 200 300 330 470 250 S760 120 900 210 S1120 300 1210 220"/><path d="M-20 340 C160 240 300 370 470 290 S760 160 900 250 S1120 340 1210 260"/><path d="M-20 380 C160 280 300 410 470 330 S760 200 900 290 S1120 380 1210 300"/><path d="M-20 260 C160 160 300 290 470 210 S760 80 900 170 S1120 260 1210 180"/><path d="M-20 220 C160 120 300 250 470 170 S760 40 900 130 S1120 220 1210 140"/></g></svg>
+  <h1 class="display r" style="animation-delay:.05s" data-t>See what Indonesia's AI boom costs the climate</h1>
+  <p class="lead r" style="animation-delay:.2s" data-t>Simulate the data-centre pipeline, score a facility, and see what operators disclose. Free, open and built on Indonesia's own grid data.</p>
+  <div class="ctas r" style="animation-delay:.32s">
+    <a class="btn" href="simulator.html" style="font-size:17px;padding:16px 32px" data-t>Run the simulator</a>
+    <a href="scorer.html" style="font-weight:600" data-t>Run a data centre? Score your facility</a>
+  </div>
+  <p class="hint r" style="animation-delay:1.5s" data-t>Tap A, B or C on the phone and watch the landscape change</p>
+
+  <div class="trio">
+    <div class="panel r" style="animation-delay:.45s">
+      <svg viewBox="0 0 780 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky-stop" id="skyTop" stop-color="#9fd0dc"/><stop offset="1" class="sky-stop" id="skyBot" stop-color="#e8f4ef"/></linearGradient>
+          <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0"/></filter>
+        </defs>
+        <rect width="780" height="470" fill="url(#hsky)"/>
+        <g style="animation:sunup 1.6s .7s cubic-bezier(.2,.7,.2,1) both"><circle id="glow" class="fade" cx="560" cy="110" r="78" fill="#f5c542" opacity=".3"/><circle cx="560" cy="110" r="46" fill="#f5c542"/></g>
+        <g fill="#fff" opacity=".9"><ellipse cx="160" cy="92" rx="60" ry="22"/><ellipse cx="200" cy="78" rx="40" ry="24"/><ellipse cx="420" cy="170" rx="46" ry="15"/></g>
+        <path d="M0 262 C150 214 320 236 470 258 S680 222 780 236 V470 H0Z" fill="#a9d7a8"/>
+        <g transform="translate(80 172)"><rect x="0" y="20" width="16" height="80" fill="#5b5f66"/><rect x="26" y="34" width="16" height="66" fill="#4b4f55"/><rect x="-14" y="78" width="70" height="24" fill="#6b7078"/>
+          <g id="smoke" class="fade" opacity=".55"><circle class="smoke" cx="8" cy="10" r="14" fill="#8b8a86"/><circle class="smoke" cx="34" cy="24" r="12" fill="#9a9894" style="animation-delay:1.6s"/><circle class="smoke" cx="10" cy="4" r="10" fill="#a3a19c" style="animation-delay:3.1s"/><circle class="smoke" cx="34" cy="18" r="16" fill="#8b8a86" style="animation-delay:4.2s"/></g></g>
+        <path d="M0 318 C190 276 390 286 560 308 S720 296 780 302 V470 H0Z" fill="#74c07c"/>
+        <g transform="translate(232 232)"><rect width="300" height="98" rx="10" fill="#f3f7f2"/><rect width="300" height="18" rx="9" fill="#123f22"/>
+          <rect x="18" y="34" width="264" height="9" rx="4.5" fill="#d1e4cf"/><rect x="18" y="54" width="264" height="9" rx="4.5" fill="#d1e4cf"/><rect x="18" y="74" width="264" height="9" rx="4.5" fill="#d1e4cf"/>
+          <circle class="led" cx="30" cy="38.5" r="4" fill="#e3a21a"/><circle class="led" cx="44" cy="38.5" r="4" fill="#e3a21a"/><circle class="led" cx="30" cy="58.5" r="4" fill="#e3a21a"/><circle cx="30" cy="78.5" r="4" fill="#3f9e48"/>
+          <rect x="222" y="-24" width="22" height="24" fill="#9fb3a8"/><rect x="254" y="-24" width="22" height="24" fill="#9fb3a8"/></g>
+        <g id="solar" class="fade" opacity=".35"><g transform="translate(560 330) skewX(-18)"><rect width="56" height="26" fill="#1f4f8a"/><rect x="64" width="56" height="26" fill="#1f4f8a"/><rect x="128" width="56" height="26" fill="#1f4f8a"/><path d="M0 13h184M18 0v26M38 0v26M82 0v26M102 0v26M146 0v26M166 0v26" stroke="#7fb3e6" stroke-width="1.2"/></g>
+          <g transform="translate(690 150)"><rect x="-2" y="0" width="4" height="150" fill="#fff"/><g id="turbine" class="blade" style="animation-play-state:paused"><path d="M0 0 L-4 -56 L4 -56Z M0 0 L46 32 L42 38Z M0 0 L-46 32 L-42 38Z" fill="#fff"/><circle r="5" fill="#e6efeb"/></g></g></g>
+        <rect id="haze" class="fade" width="780" height="470" fill="#b9ad97" opacity=".1"/>
+        <path d="M0 404 C230 376 480 388 780 394 V470 H0Z" fill="#4fae5a"/>
+        <g fill="#2e8b47"><path d="M48 404 l17 -50 l17 50z"/><path d="M92 410 l14 -42 l14 42z" fill="#26743c"/><path d="M700 398 l17 -50 l17 50z"/></g>
+        <path d="M0 444 C300 426 520 432 780 438 V470 H0Z" fill="#3c9a4c"/>
+        <rect width="780" height="470" filter="url(#grain)"/>
+      </svg>
+      <div class="labels">
+        <span style="background:rgba(255,255,255,.95)" data-t>Jakarta · JAMALI grid</span>
+        <span id="caption" aria-live="polite" style="background:rgba(18,63,34,.94);color:#fff"></span>
+      </div>
+    </div>
+    <div class="panel side r" style="animation-delay:.55s">
+      <svg viewBox="0 0 360 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <rect width="360" height="470" fill="url(#hsky)"/>
+        <path d="M0 236 C90 210 200 226 360 214 V470 H0Z" fill="#8fcf98"/>
+        <g transform="translate(70 196)"><path d="M0 90 V22 L40 0 L80 22 V90Z" fill="#fff"/><path d="M40 0 L80 22 V90 H40Z" fill="#e4ecea"/><rect x="16" y="34" width="48" height="50" rx="4" fill="#cfe2ec"/>
+          <rect id="reservoir" class="fade" x="16" y="34" width="48" height="50" rx="4" fill="#2a8bc9" style="transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.6)"/></g>
+        <path d="M0 300 Q90 284 180 300 T360 300 V470 H0Z" fill="#3a95c8"/>
+        <path d="M30 334 h56 M150 352 h74 M262 338 h62 M58 392 h86 M214 414 h96" stroke="#a9dcf3" stroke-width="5" stroke-linecap="round"/>
+        <g transform="translate(250 150)"><circle r="30" fill="#fff" opacity=".9"/><path d="M0 -16 c9 12 13 18 13 23 a13 13 0 0 1 -26 0 c0 -5 4 -11 13 -23z" fill="#2a8bc9"/></g>
+        <rect class="fade haze2" width="360" height="470" fill="#b9ad97" opacity=".1"/>
+        <rect width="360" height="470" filter="url(#grain)"/>
+      </svg>
+      <div class="batam-card">
+        <p style="font-size:13px" class="muted" data-t>Batam · high water stress</p>
+        <p class="display" style="font-size:20px"><span id="batW">13.3</span> <span data-t>billion L</span></p>
+        <p style="font-size:13px" class="muted" data-t>cooling water a year, national pipeline</p>
+      </div>
+    </div>
+
+    <div class="hero-phone phone">
+      <div class="screen">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 18px 6px;font-weight:700;font-size:15px"><span style="display:flex;align-items:center;gap:6px"><img src="assets/logo-mark.png" alt="" style="height:18px;width:auto">GreenCompute</span><span style="font-size:13px" class="muted">2,290 MW</span></div>
+        <div class="scn" role="group" aria-label="Scenario" data-t-aria>
+          <button type="button" data-s="A" aria-pressed="false" style="--c:#4a4f56"><i style="background:#4a4f56">A</i><span data-t>Laggard</span></button>
+          <button type="button" data-s="B" aria-pressed="true" style="--c:#1e6135"><i style="background:#1e6135">B</i><span data-t>Central</span></button>
+          <button type="button" data-s="C" aria-pressed="false" style="--c:#3f9e48"><i style="background:#3f9e48">C</i><span data-t>Efficient</span></button>
+        </div>
+        <div style="background:var(--g-100);padding:12px 14px 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px">
+          <div style="background:#fff;border-radius:12px;padding:9px 8px"><p style="font-size:11.5px" class="muted" data-t>Electricity</p><p style="font-weight:700;font-size:15px"><span id="phE">21.3</span> TWh</p></div>
+          <div style="background:#fff;border-radius:12px;padding:9px 8px"><p style="font-size:11.5px" class="muted">PUE</p><p style="font-weight:700;font-size:15px" id="phPue">1.52</p></div>
+          <div style="background:#fff;border-radius:12px;padding:9px 8px"><p style="font-size:11.5px" class="muted">WUE</p><p style="font-weight:700;font-size:15px"><span id="phWue">0.95</span> L</p></div>
+        </div>
+        <div style="padding:14px 16px 0">
+          <p style="font-size:14px;font-weight:700" data-t>Emissions in 2030</p>
+          <div class="mini" style="padding:14px;margin-top:8px">
+            <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap"><span class="display" style="font-size:34px" id="phCo2">19.0</span><span style="font-size:14px;font-weight:600" data-t>Mt CO₂ a year</span></div>
+            <p id="phDelta" style="font-size:12.5px;font-weight:600;margin-top:2px"></p>
+            <a class="btn pill" href="simulator.html" style="display:flex;margin-top:12px;font-size:14px;padding:11px;min-height:0" data-t>Open full simulator</a>
+          </div>
+          <p style="font-size:14px;font-weight:700;margin-top:14px" data-t>Grid today</p>
+          <div class="mini" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;margin-top:8px">
+            <div><p style="font-size:12px" class="muted" data-t>gCO₂/kWh, JAMALI · Batam</p><p class="display" style="font-size:19px">870 · 975</p></div>
+            <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#fde9a8"/><path d="M22 4a18 18 0 1 1-15.6 27z" fill="#4a4f56"/><circle cx="22" cy="22" r="7" fill="#fde9a8"/></svg>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-around;border-top:1px solid var(--line);margin-top:14px;padding:10px 0 14px;font-size:11.5px;font-weight:600" class="muted">
+          <span style="color:var(--g-700)" data-t>Pipeline</span><span data-t>Scorer</span><span data-t>Registry</span><span data-t>Method</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="height:70px"></div>
+</section>
+
+<section class="wrap" style="max-width:808px;text-align:center;padding-top:56px">
+  <p style="font-size:18px;line-height:1.75" data-t>GreenCompute helps regulators, operators and researchers measure the electricity, emissions and cooling water of Indonesia's data-centre build-out, and turn the results into policy for Net Zero 2060.</p>
+  <p class="muted" style="font-size:14px;margin-top:36px" data-t>Built on data from Indonesia's leading energy sources</p>
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px 34px;margin-top:16px;font-family:var(--display);font-weight:500;font-size:15px;color:#768a7c"><span>ESDM</span><span>PLN RUPTL</span><span>Savills</span><span>LBNL</span><span>IMDA</span><span>Uptime</span></div>
+</section>
+
+<div class="wrap" style="margin-top:64px"><div style="height:1px;background:var(--line)"></div></div>
+
+<section class="wrap" style="padding-top:84px" id="tools">
+  <h2 class="display" style="text-align:center;font-size:clamp(28px,3.2vw,40px)" data-t>Cut the footprint before it's built</h2>
+
+  <div class="feature" style="margin-top:72px">
+    <div style="max-width:460px">
+      <h3 data-t>Simulate the 2030 pipeline</h3>
+      <p data-t>Pick a capacity and compare a laggard, central and efficient Indonesia. Electricity, CO₂ and cooling water update as you go.</p>
+      <a class="btn" href="simulator.html" style="margin-top:26px" data-t>Run the simulator</a>
+    </div>
+    <div style="display:flex;justify-content:center;position:relative">
+      <div class="glow" aria-hidden="true" style="background:radial-gradient(circle,#d6ecd2 0,transparent 70%)"></div>
+      <div class="phone" style="position:relative;width:300px"><div class="screen" style="padding:18px 16px">
+        <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700"><span data-t>Pipeline simulator</span><span class="muted" data-t>70% load</span></div>
+        <div id="capChips" style="display:flex;gap:6px;margin-top:14px;flex-wrap:wrap"></div>
+        <div class="mini" style="margin-top:18px;padding:14px"><p style="font-size:12px" class="muted" data-t>Central case, location-based Scope 2</p><p class="display" style="font-size:32px;margin-top:2px"><span id="simCo2">19.0</span> <span style="font-family:var(--text);font-size:14px;font-weight:600;letter-spacing:0">Mt CO₂</span></p></div>
+        <div id="simBars" style="display:flex;flex-direction:column;gap:10px;margin-top:16px"></div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px">
+          <div style="background:#eef6fb;border-radius:12px;padding:10px"><p style="font-size:11.5px" class="muted" data-t>Electricity</p><p style="font-weight:700"><span id="simE">21.3</span> TWh</p></div>
+          <div style="background:#eef6fb;border-radius:12px;padding:10px"><p style="font-size:11.5px" class="muted" data-t>Cooling water</p><p style="font-weight:700"><span id="simW">13.3</span> B L</p></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="feature" id="scorer">
+    <div style="display:flex;justify-content:center;position:relative">
+      <div class="glow" aria-hidden="true" style="top:50px;background:radial-gradient(circle,#fbeec4 0,transparent 70%)"></div>
+      <div class="phone" style="position:relative;width:300px"><div class="screen" style="padding:18px 16px 20px">
+        <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700"><span data-t>Facility scorer</span><span class="muted" data-t>Test sites</span></div>
+        <div id="facChips" style="display:flex;gap:6px;margin-top:14px"></div>
+        <div id="ring" style="width:170px;height:170px;margin:20px auto 0;border-radius:50%;display:grid;place-items:center">
+          <div style="width:134px;height:134px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center"><div><p class="display" style="font-size:42px;line-height:1" id="scTotal">61</p><p style="font-size:12px;margin-top:4px" class="muted" data-t>of 100</p></div></div>
+        </div>
+        <p id="scTier" style="text-align:center;font-weight:700;margin-top:12px"></p>
+        <p id="scWhere" style="text-align:center;font-size:12px" class="muted"></p>
+        <div id="scPillars" style="display:flex;flex-direction:column;gap:8px;margin-top:14px"></div>
+      </div></div>
+    </div>
+    <div style="max-width:460px">
+      <h3 data-t>Score a data centre in seconds</h3>
+      <p data-t>Enter renewable share, grid carbon, PUE, WUE and disclosure. Get Gold, Silver or Bronze, plus a policy brief you can share with operators.</p>
+      <a class="btn" href="scorer.html" style="margin-top:26px" data-t>Score a facility</a>
+    </div>
+  </div>
+
+  <div class="feature" id="registry">
+    <div style="max-width:460px">
+      <h3 data-t>See who discloses what</h3>
+      <p data-t>Nine major Jakarta and Batam data centres, five metrics, every source cited. Find the gaps before you regulate them.</p>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:26px"><a class="btn" href="registry.html" data-t>Open the registry</a><a href="methodology.html" style="font-weight:600" data-t>Read the methodology</a></div>
+    </div>
+    <div style="display:flex;justify-content:center;position:relative">
+      <div class="glow" aria-hidden="true" style="background:radial-gradient(circle,#d7e9f4 0,transparent 70%)"></div>
+      <div class="phone" style="position:relative;width:300px"><div class="screen" style="padding:18px 16px">
+        <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700"><span data-t>Disclosure registry</span><span class="muted" data-t>9 sites</span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) repeat(5,22px);gap:4px;font-size:11.5px;font-weight:700;margin-top:14px;text-align:center" class="muted"><span style="text-align:left" data-t>Facility</span><span>PUE</span><span>WUE</span><span>S2</span><span>RE</span><span>H₂O</span></div>
+        <div id="regRows" style="margin-top:4px"></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;margin-top:10px" class="muted"><span style="color:var(--ok)">● <span data-t>Published</span></span><span style="color:#a66400">● <span data-t>Partial</span></span><span>○ <span data-t>None</span></span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="padding:88px 24px">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -60px rgba(18,63,34,.6)">
+    <div style="min-height:420px;position:relative">
+      <svg viewBox="0 0 580 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+        <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcdcec"/><stop offset="1" stop-color="#e6f2ee"/></linearGradient></defs>
+        <rect width="580" height="440" fill="url(#dusk)"/><circle cx="460" cy="96" r="40" fill="#f5c542"/>
+        <path d="M0 230 C120 206 300 220 580 208 V440 H0Z" fill="#74c07c"/><path d="M0 290 Q145 272 290 290 T580 290 V440 H0Z" fill="#3a95c8"/>
+        <path d="M40 330 h70 M210 350 h90 M400 334 h80 M110 396 h110" stroke="#a9dcf3" stroke-width="5" stroke-linecap="round"/>
+        <g transform="translate(110 150)"><rect width="230" height="92" rx="10" fill="#f3f7f2"/><rect width="230" height="16" rx="8" fill="#123f22"/><rect x="16" y="32" width="198" height="8" rx="4" fill="#d1e4cf"/><rect x="16" y="52" width="198" height="8" rx="4" fill="#d1e4cf"/><rect x="16" y="72" width="198" height="8" rx="4" fill="#d1e4cf"/></g>
+        <g transform="translate(384 156)"><circle cx="38" cy="38" r="38" fill="#fff"/><text x="38" y="52" text-anchor="middle" font-size="38" font-weight="600" fill="#123f22" font-family="Unbounded, sans-serif">?</text></g>
+        <path d="M226 242 q-6 22 0 46" stroke="#2a8bc9" stroke-width="5" fill="none" stroke-dasharray="5 8"/>
+      </svg>
+    </div>
+    <div style="background:#d3ebcf;padding:56px 48px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:26px">
+      <p style="font-size:clamp(21px,2.2vw,27px);line-height:1.5;font-weight:500;text-wrap:balance" data-t>None of nine major Indonesian data centres publishes how much water it uses, not even in water-stressed Batam.</p>
+      <div><p style="font-weight:700" data-t>Facility disclosure review</p><p style="font-size:14px;color:#3d4d42;margin-top:4px" data-t>Net Zero 2060 report, Section 3.6</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="max-width:1100px;padding-bottom:40px" id="numbers">
+  <h2 class="display" style="text-align:center;font-size:clamp(28px,3.2vw,40px)" data-t>GreenCompute in numbers</h2>
+  <p class="muted" style="text-align:center;font-size:17px;max-width:54ch;margin:16px auto 56px" data-t>The 2030 pipeline, the grid it plugs into, and how little of it is reported today.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:36px 28px;text-align:center">
+    <div class="stat"><svg width="104" height="96" viewBox="0 0 104 96" aria-hidden="true"><circle cx="52" cy="50" r="42" fill="#dff0dc"/><rect x="22" y="40" width="60" height="36" rx="6" fill="#fff" stroke="#123f22" stroke-width="3"/><path d="M30 52h44M30 62h44" stroke="#a6cfa1" stroke-width="3"/><circle cx="34" cy="52" r="2.5" fill="#3f9e48"/><path d="M58 8 44 34h10l-4 18 18-28H58z" fill="#f5c542" stroke="#123f22" stroke-width="3" stroke-linejoin="round"/></svg><b>2,290 MW</b><p data-t>of data-centre capacity planned by 2030, up from 683 MW today.</p></div>
+    <div class="stat"><svg width="104" height="96" viewBox="0 0 104 96" aria-hidden="true"><circle cx="52" cy="50" r="42" fill="#ebe6dc"/><rect x="28" y="30" width="12" height="44" fill="#4a4f56"/><rect x="48" y="40" width="12" height="34" fill="#4b4f55"/><rect x="20" y="66" width="64" height="12" rx="2" fill="#6b7078"/><circle cx="34" cy="20" r="9" fill="#a3a19c"/><circle cx="46" cy="14" r="7" fill="#b9b6b0"/><circle cx="56" cy="28" r="7" fill="#b9b6b0"/></svg><b>19.0 Mt</b><p data-t>of CO₂ a year from that pipeline in the central case.</p></div>
+    <div class="stat"><svg width="104" height="96" viewBox="0 0 104 96" aria-hidden="true"><circle cx="52" cy="50" r="42" fill="#fdf0c8"/><path d="M52 18a32 32 0 1 1-27.7 48z" fill="#4a4f56"/><path d="M52 18a32 32 0 0 0-27.7 48L52 50z" fill="#3f9e48"/><circle cx="52" cy="50" r="12" fill="#fdf0c8"/></svg><b>64.2%</b><p data-t>of PLN's electricity came from coal in 2025.</p></div>
+    <div class="stat"><svg width="104" height="96" viewBox="0 0 104 96" aria-hidden="true"><circle cx="52" cy="50" r="42" fill="#dcecf6"/><path d="M52 16c14 18 21 28 21 38a21 21 0 0 1-42 0c0-10 7-20 21-38z" fill="#2a8bc9"/><path d="M42 58a10 10 0 0 0 10 10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M24 24l56 56" stroke="#123f22" stroke-width="4" stroke-linecap="round"/></svg><b data-t>0 of 9</b><p data-t>major facilities publish their site-level water use.</p></div>
+  </div>
+
+  <div class="mint" style="max-width:760px;margin:72px auto 0">
+    <p class="eyebrow" data-t>GreenCompute for policymakers</p>
+    <h3 class="display" style="font-size:26px;margin-top:8px" data-t>Built on Indonesia's own grid data</h3>
+    <p style="color:#3d4d42;margin-top:8px" data-t>Three ways to bring evidence into Net Zero 2060 decisions.</p>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:24px">
+      <a class="row-link" href="simulator.html"><span class="ic" style="background:var(--g-100)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a7a3b" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span style="flex:1"><b style="display:block;font-size:17px" data-t>Pipeline simulator</b><span class="muted" style="font-size:14px" data-t>Electricity, CO₂ and water for 200 to 5,000 MW</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2a7a3b" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a class="row-link" href="scorer.html"><span class="ic" style="background:#fdf0c8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a6200" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span style="flex:1"><b style="display:block;font-size:17px" data-t>Facility scorer</b><span class="muted" style="font-size:14px" data-t>Gold, Silver or Bronze from five 20-point pillars</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2a7a3b" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a class="row-link" href="registry.html"><span class="ic" style="background:#dcecf6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d6c9e" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span><span style="flex:1"><b style="display:block;font-size:17px" data-t>Disclosure registry</b><span class="muted" style="font-size:14px" data-t>What nine Jakarta and Batam facilities publish</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2a7a3b" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:28px"><a class="btn pill" href="simulator.html" style="font-size:17px;padding:16px 64px" data-t>Run the simulator</a><a href="methodology.html" style="font-weight:600" data-t>See the formulas and sources</a></div>
+  </div>
+</section>
+
+<section class="wrap" style="max-width:1100px;padding-top:60px">
+  <div class="banner">
+    <svg viewBox="0 0 1100 470" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <defs><pattern id="stripes" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><rect width="20" height="40" fill="#8fcf98"/></pattern></defs>
+      <g fill="#fff"><ellipse cx="470" cy="340" rx="110" ry="36"/><ellipse cx="740" cy="326" rx="130" ry="42"/><ellipse cx="1030" cy="330" rx="100" ry="36"/></g>
+      <g stroke="#5b8f6b" stroke-width="2" fill="none" stroke-linecap="round"><path d="M520 120 q6 -6 12 0 q6 -6 12 0"/><path d="M560 96 q5 -5 10 0 q5 -5 10 0"/><path d="M600 130 q5 -5 10 0 q5 -5 10 0"/></g>
+      <path d="M0 360 C220 318 430 336 640 352 S930 316 1100 330 V470 H0Z" fill="#a7dcac"/>
+      <path d="M0 360 C220 318 430 336 640 352 L640 470 H0Z" fill="url(#stripes)" opacity=".35"/>
+      <g transform="translate(560 170)"><rect x="-3" y="0" width="6" height="200" fill="#fff"/><g class="blade"><path d="M0 0 L-5 -70 L5 -70Z M0 0 L58 40 L53 47Z M0 0 L-58 40 L-53 47Z" fill="#fff"/><circle r="7" fill="#e8f0ee"/></g></g>
+      <g transform="translate(470 236)"><rect x="-2" y="0" width="4" height="140" fill="#fff"/><g class="blade" style="animation-duration:5.5s"><path d="M0 0 L-4 -48 L4 -48Z M0 0 L40 28 L36 33Z M0 0 L-40 28 L-36 33Z" fill="#fff"/><circle r="5" fill="#e8f0ee"/></g></g>
+      <path d="M0 400 C300 372 660 392 1100 380 V470 H0Z" fill="#86d38f"/><path d="M0 434 L1100 414 V470 H0Z" fill="#6cc277"/>
+      <g fill="#2e8b47"><path d="M900 392 l15 -44 l15 44z"/><path d="M940 400 l13 -38 l13 38z" fill="#26743c"/></g>
+    </svg>
+    <div style="position:relative;flex:1 1 380px;padding:64px 56px 120px">
+      <h2 class="display" style="font-size:clamp(28px,3vw,38px);color:var(--g-900);max-width:17ch" data-t>Take GreenCompute to your next policy meeting</h2>
+      <p style="color:#2e4f3a;margin-top:14px;max-width:34ch" data-t>Works in any browser. No download or account needed.</p>
+      <a class="btn" href="simulator.html" style="margin-top:24px;background:var(--ink);gap:12px;padding:10px 20px 10px 16px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span style="text-align:left"><span style="display:block;font-size:12px;font-weight:500;opacity:.85" data-t>Add it to your</span><span style="display:block;font-size:20px;line-height:1.1" data-t>Home screen</span></span></a>
+    </div>
+    <div style="position:relative;flex:0 1 330px;display:flex;justify-content:center;align-items:flex-end;padding:36px 40px 0">
+      <div class="phone" style="width:260px;border-radius:40px 40px 0 0;padding-bottom:0"><div class="screen" style="border-radius:30px 30px 0 0;padding:18px 16px 26px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span data-t>Facility scorer</span><span class="muted">DC-B Java</span></div>
+        <div style="width:150px;height:150px;margin:18px auto 0;border-radius:50%;background:conic-gradient(#7d8b97 0 61%,#e6eee4 0 100%);display:grid;place-items:center"><div style="width:116px;height:116px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center"><div><p class="display" style="font-size:38px;line-height:1">61</p><p style="font-size:12px" class="muted" data-t>of 100</p></div></div></div>
+        <p style="text-align:center;font-weight:700;color:#4d5b67;margin-top:10px" data-t>Silver certified</p>
+        <div class="mini" style="padding:10px 12px;margin-top:12px;font-size:12px;line-height:1.45" data-t>Next step: publish verified PUE, WUE and Scope 2 for up to 10 more points.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script>
+(function () {
+  var t = function (s, v) { return window.GC ? GC.t(s, v) : s; };
+  var fmt = function (n, d) { return n.toLocaleString(({ vi: 'vi-VN', id: 'id-ID' })[window.GC && GC.lang()] || 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+  var $ = function (id) { return document.getElementById(id); };
+  var SC = [{ id: 'A', n: 'Laggard', pue: 1.8, wue: 2.2, c: '#4a4f56' }, { id: 'B', n: 'Central', pue: 1.52, wue: .95, c: '#1e6135' }, { id: 'C', n: 'Efficient', pue: 1.3, wue: 0, c: '#3f9e48' }];
+  var factor = function (s) { return (1 - s) * .87 + s * .975; };
+  var run = function (mw, f) { var b = mw * 8760 * .7; return SC.map(function (c) { var e = b * c.pue / 1e6; return { id: c.id, n: c.n, c: c.c, pue: c.pue, wue: c.wue, e: e, co2: e * f, w: b * c.wue / 1e6 }; }); };
+  var SKY = {
+    A: { top: '#b7b2a6', bot: '#e3ddd0', smoke: 1, haze: .28, solar: 0, glow: .15, spin: 'paused', led: '#d92d3a', res: .25, cap: 'Laggard: PUE 1.80, coal-heavy supply' },
+    B: { top: '#9fd0dc', bot: '#e8f4ef', smoke: .55, haze: .1, solar: .35, glow: .3, spin: 'paused', led: '#e3a21a', res: .6, cap: "Central: PUE 1.52, today's grid" },
+    C: { top: '#8fcdee', bot: '#e3f5ee', smoke: 0, haze: 0, solar: 1, glow: .45, spin: 'running', led: '#3f9e48', res: 1, cap: 'Efficient: PUE 1.30, closed-loop cooling' }
+  };
+  var state = { scn: 'B', cap: 1, fac: 1 };
+
+  function hero() {
+    var nat = run(2289.9, factor(464.4 / 2289.9)), cur = nat.filter(function (x) { return x.id === state.scn; })[0], base = nat[1], s = SKY[state.scn];
+    $('skyTop').setAttribute('stop-color', s.top); $('skyBot').setAttribute('stop-color', s.bot);
+    $('smoke').setAttribute('opacity', s.smoke); $('haze').setAttribute('opacity', s.haze); document.querySelector('.haze2').setAttribute('opacity', s.haze);
+    $('solar').setAttribute('opacity', s.solar); $('glow').setAttribute('opacity', s.glow); $('turbine').style.animationPlayState = s.spin;
+    document.querySelectorAll('.led').forEach(function (l) { l.setAttribute('fill', s.led); });
+    $('reservoir').style.transform = 'scaleY(' + s.res + ')';
+    $('caption').textContent = t(s.cap);
+    $('phE').textContent = fmt(cur.e, 1); $('phPue').textContent = cur.pue.toFixed(2); $('phWue').textContent = String(cur.wue); $('phCo2').textContent = fmt(cur.co2, 1);
+    $('batW').textContent = fmt(cur.w, 1);
+    var pct = (cur.co2 - base.co2) / base.co2 * 100;
+    $('phDelta').textContent = state.scn === 'B' ? t("Baseline at 70% load on today's grid") : t('{p}% against the central case', { p: (pct > 0 ? '+' : '') + fmt(pct, 1) });
+    $('phDelta').style.color = state.scn === 'A' ? '#b4232f' : state.scn === 'C' ? '#1f7a3a' : '#4c5e52';
+    document.querySelectorAll('.scn button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.s === state.scn)); });
+  }
+  document.querySelectorAll('.scn button').forEach(function (b) { b.addEventListener('click', function () { state.scn = b.dataset.s; hero(); }); });
+
+  var CAPS = [{ mw: 683.1, l: '683 MW', sub: 'Today', s: 147.6 / 683.1 }, { mw: 2289.9, l: '2,290 MW', sub: '2030', s: 464.4 / 2289.9 }, { mw: 3534.8, l: '3,535 MW', sub: 'PLN requests', s: 0 }];
+  function sim() {
+    $('capChips').innerHTML = CAPS.map(function (c, i) { return '<button type="button" class="chip" data-i="' + i + '" aria-pressed="' + (i === state.cap) + '" style="flex:1 1 70px;font-size:12.5px;padding:8px 4px">' + c.l + '<small>' + t(c.sub) + '</small></button>'; }).join('');
+    var c = CAPS[state.cap], r = run(c.mw, factor(c.s)), mx = Math.max.apply(null, r.map(function (x) { return x.co2; }));
+    $('simCo2').textContent = fmt(r[1].co2, 1); $('simE').textContent = fmt(r[1].e, 1); $('simW').textContent = fmt(r[1].w, 1);
+    $('simBars').innerHTML = r.map(function (x) { return '<div><div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600"><span>' + x.id + ' · ' + t(x.n) + '</span><span>' + fmt(x.co2, 1) + ' Mt</span></div><div class="bar-track" style="margin-top:4px"><i style="width:' + (x.co2 / mx * 100).toFixed(1) + '%;background:' + x.c + '"></i></div></div>'; }).join('');
+  }
+  $('capChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { state.cap = +b.dataset.i; sim(); } });
+
+  var FAC = [
+    { s: 'DC-A Batam', w: 'Batam · hypothetical test site', re: 13, ci: 753, pue: 1.6, wue: 1.8, pen: true, disc: 0 },
+    { s: 'DC-B Java', w: 'Java · hypothetical test site', re: 50, ci: 377, pue: 1.35, wue: .8, pen: false, disc: 10 },
+    { s: 'DC-C Geo', w: 'Geothermal supply · hypothetical test site', re: 100, ci: 20, pue: 1.25, wue: .2, pen: false, disc: 20 }
+  ];
+  function score() {
+    $('facChips').innerHTML = FAC.map(function (f, i) { return '<button type="button" class="chip" data-i="' + i + '" aria-pressed="' + (i === state.fac) + '" style="flex:1;font-size:12px;padding:8px 4px">' + f.s + '</button>'; }).join('');
+    var f = FAC[state.fac];
+    var pRe = 20 * f.re / 100, pCi = Math.max(0, Math.min(20, 20 * (1 - f.ci / 800)));
+    var pPue = f.pue <= 1.3 ? 20 : f.pue <= 1.4 ? 15 : f.pue <= 1.5 ? 10 : f.pue <= 1.7 ? 5 : 0;
+    var wb = f.wue <= .5 ? 20 : f.wue <= 1 ? 15 : f.wue <= 1.5 ? 10 : f.wue <= 2 ? 5 : 0, pWue = f.pen ? wb / 2 : wb;
+    var tot = Math.round(pRe + pCi + pPue + pWue + f.disc);
+    var tier = tot >= 80 ? ['Gold certified', '#8a6a00', '#d4a514'] : tot >= 60 ? ['Silver certified', '#4d5b67', '#7d8b97'] : tot >= 40 ? ['Bronze certified', '#8a4f1e', '#b87333'] : ['Not certified', '#b4232f', '#d92d3a'];
+    $('ring').style.background = 'conic-gradient(' + tier[2] + ' 0 ' + tot + '%, #e6eee4 0 100%)';
+    $('scTotal').textContent = tot; $('scTier').textContent = t(tier[0]); $('scTier').style.color = tier[1]; $('scWhere').textContent = t(f.w);
+    var lvl = function (v) { return v >= 15 ? '#3f9e48' : v >= 5 ? '#d99a1e' : '#d92d3a'; };
+    $('scPillars').innerHTML = [['Renewable share', pRe], ['Grid carbon', pCi], ['PUE', pPue], ['WUE', pWue], ['Disclosure', f.disc]].map(function (p) { return '<div><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600"><span>' + t(p[0]) + '</span><span>' + fmt(p[1], 1) + ' / 20</span></div><div class="bar-track" style="height:7px;margin-top:3px"><i style="width:' + (p[1] / 20 * 100).toFixed(1) + '%;background:' + lvl(p[1]) + '"></i></div></div>'; }).join('');
+  }
+  $('facChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { state.fac = +b.dataset.i; score(); } });
+
+  var REG = [['JK1 · Equinix', 'puupu'], ['JC2 · PDG', 'uuppu'], ['CGK · Digital Edge', 'puupy'], ['Cikarang AI', 'puuuu'], ['DCI Indonesia', 'uuppu'], ['Jakarta 3 · NTT', 'uuuuu'], ['BTM-1 · Nxera', 'uuupy'], ['Nongsa · DayOne', 'uuuuy'], ['Golden Gateway', 'uuuuu']];
+  var dot = function (k) { return k === 'y' ? 'background:#3f9e48' : k === 'p' ? 'background:#e0a032' : 'background:#fff;box-shadow:inset 0 0 0 2px #c9d6c6'; };
+  $('regRows').innerHTML = REG.map(function (r) { return '<div style="display:grid;grid-template-columns:minmax(0,1fr) repeat(5,22px);gap:4px;align-items:center;padding:7px 0;border-top:1px solid #edf3eb"><span style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + r[0] + '</span>' + r[1].split('').map(function (k) { return '<span style="width:12px;height:12px;border-radius:50%;justify-self:center;' + dot(k) + '"></span>'; }).join('') + '</div>'; }).join('');
+
+  function all() { hero(); sim(); score(); }
+  document.addEventListener('gc:lang', all);
+  all();
+})();
+</script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

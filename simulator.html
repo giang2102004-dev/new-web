@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline simulator · GreenCompute</title>
+<meta name="theme-color" content="#1e6135">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.layout { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px; align-items: flex-start; }
+.controls { flex: 1 1 340px; max-width: 420px; }
+.results { flex: 999 1 520px; display: flex; flex-direction: column; gap: 20px; }
+.field + .field { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+.field .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.field label, .field .label { font-weight: 700; font-size: 15px; }
+.range-ends { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chips .chip { flex: 1 1 90px; }
+.cue { margin-top: 12px; font-size: 13.5px; line-height: 1.5; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px; }
+.chart .plot { display: flex; align-items: flex-end; justify-content: space-around; gap: 10px; height: 220px; margin-top: 18px; border-bottom: 1px solid #dbe6d8; }
+.chart .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.chart .col b { font-family: var(--display); font-weight: 500; font-size: 15px; letter-spacing: -0.02em; }
+.chart .col i { display: block; width: 100%; max-width: 54px; min-height: 2px; border-radius: 10px 10px 0 0; margin-top: 6px; transition: height .5s cubic-bezier(.2, .7, .2, 1); }
+.chart .names { display: flex; justify-content: space-around; gap: 10px; margin-top: 8px; text-align: center; font-size: 12.5px; }
+.chart .names div { flex: 1; }
+</style>
+</head>
+<body data-page="simulator">
+<header id="site-header"></header>
+<main class="wrap">
+  <div class="page-head r" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 32px">
+    <div style="max-width:720px">
+      <p class="eyebrow" data-t>Pipeline simulator</p>
+      <h1 class="display" id="headline"></h1>
+      <p class="lead" data-t>Annual electricity, location-based Scope 2 CO₂ and direct cooling water for Indonesia's national AI data-centre pipeline, under three operating cases (report Section 2.5).</p>
+    </div>
+    <button type="button" class="btn ghost pill" id="reset" data-t>Reset to 2,290 MW · 70%</button>
+  </div>
+
+  <div class="kpis r" id="kpis" style="margin-top:30px;animation-delay:.1s"></div>
+
+  <div class="layout">
+    <section class="card controls r" style="padding:24px;animation-delay:.18s" aria-labelledby="params">
+      <h2 class="display" style="font-size:18px" id="params" data-t>Indonesia national AI data-centre pipeline parameters</h2>
+      <div class="field" style="margin-top:22px">
+        <div class="top"><label for="mw" data-t>Pipeline capacity</label><span style="display:flex;align-items:center;gap:6px"><input id="mw" type="number" min="200" max="5000" step="0.1" style="width:112px;text-align:right"><span class="muted" style="font-size:14px">MW</span></span></div>
+        <input type="range" id="mwR" min="200" max="5000" step="0.1" aria-label="Pipeline capacity slider" data-t-aria>
+        <div class="range-ends"><span>200 MW</span><span>5,000 MW</span></div>
+        <div class="chips" id="caps"></div>
+        <p class="cue" id="capCue"></p>
+      </div>
+      <div class="field">
+        <p class="label" data-t>Jakarta–Batam split</p>
+        <p class="muted" style="font-size:13px" data-t>Each hub uses its own grid factor.</p>
+        <div class="chips" id="mixes" style="flex-direction:column"></div>
+        <p class="muted" style="font-size:13px;margin-top:10px" id="mixLine"></p>
+      </div>
+      <div class="field">
+        <div class="top"><label for="lf" data-t>Annual load factor</label><span style="display:flex;align-items:center;gap:6px"><input id="lf" type="number" min="20" max="100" step="1" style="width:80px;text-align:right"><span class="muted" style="font-size:14px">%</span></span></div>
+        <input type="range" id="lfR" min="20" max="100" step="1" aria-label="Load factor slider" data-t-aria>
+        <div class="range-ends"><span>20%</span><span>100%</span></div>
+        <div class="chips" id="lfs"></div>
+        <p class="cue" id="lfCue"></p>
+      </div>
+    </section>
+
+    <section class="results r" style="animation-delay:.26s" aria-label="Results" data-t-aria>
+      <div class="charts" id="charts"></div>
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline">
+          <h2 class="display" style="font-size:18px" data-t>Scenario output matrix</h2>
+          <p class="muted" style="font-size:14px" id="meta"></p>
+        </div>
+        <div class="scroll" style="margin-top:14px">
+          <table style="min-width:560px">
+            <thead><tr><th data-t>Scenario pathway</th><th>PUE · WUE</th><th class="r" data-t>Electricity (TWh/yr)</th><th class="r" data-t>CO₂ (Mt/yr)</th><th class="r" data-t>Water (billion L/yr)</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="muted" style="font-size:13px;margin-top:14px"><span data-t>Electricity = MW × 8,760 × load factor × PUE ÷ 1,000,000. CO₂ = TWh × grid factor. Water = MW × 8,760 × load factor × WUE ÷ 1,000,000.</span> <a href="methodology.html" data-t>Methodology and sources</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+
+<script>
+(function () {
+  var t = function (s, v) { return window.GC ? GC.t(s, v) : s; };
+  var fmt = function (n, d) { return n.toLocaleString(({ vi: 'vi-VN', id: 'id-ID' })[window.GC && GC.lang()] || 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+  var $ = function (id) { return document.getElementById(id); };
+  var MIX = { today: { s: 147.6 / 683.1, l: "Today's split (June 2026)" }, pipeline2030: { s: 464.4 / 2289.9, l: '2030 pipeline split' }, jamali: { s: 0, l: 'All JAMALI (PLN requests)' } };
+  var PRE = [{ mw: 683.1, l: '683.1 MW', sub: 'Today', mix: 'today' }, { mw: 2289.9, l: '2,289.9 MW', sub: '2030 pipeline', mix: 'pipeline2030' }, { mw: 3534.8, l: '3,534.8 MW', sub: 'PLN requests', mix: 'jamali' }];
+  var SC = [{ id: 'A', n: 'Laggard', pue: 1.8, wue: 2.2, c: '#5b6068' }, { id: 'B', n: 'Central', pue: 1.52, wue: .95, c: '#1e6135' }, { id: 'C', n: 'Efficient', pue: 1.3, wue: 0, c: '#3f9e48' }];
+  var st = { mw: 2289.9, lf: 70, mix: 'pipeline2030' };
+  try { var saved = JSON.parse(localStorage.getItem('gc-sim') || 'null'); if (saved && saved.mw) st = saved; } catch (e) {}
+  var cue = function (lvl, label, text) { return '<span class="tag ' + ['ok', 'mid', 'bad'][lvl] + '">' + t(label) + '</span><br>' + t(text); };
+
+  function render() {
+    try { localStorage.setItem('gc-sim', JSON.stringify(st)); } catch (e) {}
+    var s = MIX[st.mix].s, f = (1 - s) * .87 + s * .975, base = st.mw * 8760 * st.lf / 100;
+    var r = SC.map(function (c) { var e = base * c.pue / 1e6; return { id: c.id, n: c.n, c: c.c, pue: c.pue, wue: c.wue, e: e, co2: e * f, w: base * c.wue / 1e6 }; });
+    var B = r[1], C = r[2];
+    var d = function (x, b) { return b > 0 ? (x - b) / b * 100 : 0; };
+    var sg = function (v, dp) { return (v > 0 ? '+' : '') + fmt(v, dp) + '%'; };
+    $('headline').textContent = t("{mw} MW of data centres would emit {co2} Mt CO₂ a year on today's grid", { mw: fmt(st.mw, 1), co2: fmt(B.co2, 1) });
+    $('kpis').innerHTML = [['Central-case electricity', fmt(B.e, 1), 'TWh', ''], ['Central-case Scope 2 CO₂', fmt(B.co2, 1), 'Mt CO₂', ''], ['CO₂ saved: efficient vs central', fmt(B.co2 - C.co2, 1), 'Mt CO₂', 'color:#1f7a3a'], ['Central-case cooling water', fmt(B.w, 1), t('billion L'), 'color:#1d6c9e']]
+      .map(function (k) { return '<div class="kpi"><span>' + t(k[0]) + '</span><b style="' + k[3] + '">' + k[1] + ' <small>' + k[2] + '</small></b></div>'; }).join('');
+    if (document.activeElement !== $('mw')) $('mw').value = st.mw;
+    if (document.activeElement !== $('lf')) $('lf').value = st.lf;
+    $('mwR').value = st.mw; $('lfR').value = st.lf;
+    $('caps').innerHTML = PRE.map(function (p, i) { return '<button type="button" class="chip" data-i="' + i + '" aria-pressed="' + (p.mw === st.mw) + '">' + p.l + '<small>' + t(p.sub) + '</small></button>'; }).join('');
+    $('mixes').innerHTML = Object.keys(MIX).map(function (k) { return '<button type="button" class="chip" data-m="' + k + '" aria-pressed="' + (k === st.mix) + '" style="text-align:left;flex:none">' + t(MIX[k].l) + '</button>'; }).join('');
+    $('lfs').innerHTML = [50, 70, 80].map(function (v) { return '<button type="button" class="chip" data-v="' + v + '" aria-pressed="' + (v === st.lf) + '">' + v + '%</button>'; }).join('');
+    $('capCue').innerHTML = st.mw <= 683.1 ? cue(0, "Today's capacity", "At or below today's installed IT capacity (683.1 MW, June 2026).") : st.mw <= 2289.9 ? cue(1, 'Within 2030 pipeline', 'Within the 2030 pipeline (up to 2,289.9 MW, Savills 2026).') : cue(2, 'Beyond 2030 pipeline', "Beyond the identified 2030 pipeline. PLN's ready-to-serve requests (3,534.8 MW) are an upper bound, not built capacity.");
+    $('lfCue').innerHTML = st.lf < 50 ? cue(0, 'Below tested range', 'Below the range tested in the report (50–80%).') : st.lf <= 80 ? cue(1, 'Tested range', 'Within the range tested in the report (50–80%; central case 70%, LBNL).') : cue(2, 'Above LBNL range', 'Above the LBNL range (30–80%); electricity, emissions and water rise in proportion.');
+    $('mixLine').textContent = t('Jakarta {j}% × 0.87 + Batam {b}% × 0.975 = {f} tCO₂/MWh', { j: fmt((1 - s) * 100, 1), b: fmt(s * 100, 1), f: f.toFixed(3) });
+    $('charts').innerHTML = [['Annual electricity demand', 'Terawatt-hours per year', 'e', 'TWh'], ['Annual carbon emissions', 'Million tonnes CO₂ per year', 'co2', 'CO₂'], ['Annual water consumption', 'Billion litres per year', 'w', 'H₂O']].map(function (m) {
+      var k = m[2], mx = Math.max.apply(null, r.map(function (x) { return x[k]; })) || 1;
+      var dc = function (x) { return x.id === 'A' ? '#b4232f' : x.id === 'C' ? '#1f7a3a' : '#4c5e52'; };
+      return '<div class="card chart"><h3 style="font-size:16px">' + t(m[0]) + '</h3><p class="muted" style="font-size:13px">' + t(m[1]) + '</p><div class="plot">' +
+        r.map(function (x) { return '<div class="col"><b>' + fmt(x[k], 1) + '</b><i style="height:' + (x[k] / mx * 100).toFixed(1) + '%;background:' + (k === 'w' && x.id === 'B' ? '#2a8bc9' : x.c) + '"></i></div>'; }).join('') +
+        '</div><div class="names">' + r.map(function (x) { return '<div><b>' + x.id + ' · ' + t(x.n) + '</b><p style="font-size:12px;font-weight:600;color:' + dc(x) + '">' + (x.id === 'B' ? t('Baseline') : sg(d(x[k], B[k]), k === 'co2' ? 1 : 0) + ' ' + m[3]) + '</p></div>'; }).join('') + '</div></div>';
+    }).join('');
+    $('rows').innerHTML = r.map(function (x) {
+      var dcol = x.id === 'A' ? '#b4232f' : '#1f7a3a', b = x.id === 'B';
+      var cell = function (v, dv) { return '<td class="r">' + v + (b ? '' : ' <span style="font-size:12.5px;color:' + dcol + '">' + dv + '</span>') + '</td>'; };
+      return '<tr' + (b ? ' style="background:#f2f8f0"' : '') + '><td style="font-weight:700"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:' + x.c + '"></span>' + x.id + ' · ' + t(x.n) + '</td><td class="num">PUE ' + x.pue.toFixed(2) + ' · WUE ' + x.wue + '</td>' +
+        cell(fmt(x.e, 2), sg(d(x.e, B.e), 0)) + cell(fmt(x.co2, 2), sg(d(x.co2, B.co2), 1)) + cell(fmt(x.w, 2), sg(d(x.w, B.w), 0)) + '</tr>';
+    }).join('');
+    $('meta').textContent = fmt(st.mw, 1) + ' MW · ' + st.lf + '% · ' + f.toFixed(3) + ' tCO₂/MWh';
+  }
+
+  $('mw').addEventListener('input', function (e) { var v = parseFloat(e.target.value); if (!isNaN(v) && v >= 200 && v <= 5000) { st.mw = v; render(); } });
+  $('mw').addEventListener('change', function (e) { var v = parseFloat(e.target.value); st.mw = isNaN(v) ? 2289.9 : Math.min(5000, Math.max(200, v)); render(); });
+  $('mwR').addEventListener('input', function (e) { st.mw = parseFloat(e.target.value); render(); });
+  $('lf').addEventListener('input', function (e) { var v = parseInt(e.target.value, 10); if (!isNaN(v) && v >= 20 && v <= 100) { st.lf = v; render(); } });
+  $('lf').addEventListener('change', function (e) { var v = parseInt(e.target.value, 10); st.lf = isNaN(v) ? 70 : Math.min(100, Math.max(20, v)); render(); });
+  $('lfR').addEventListener('input', function (e) { st.lf = parseInt(e.target.value, 10); render(); });
+  $('caps').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var p = PRE[+b.dataset.i]; st.mw = p.mw; st.mix = p.mix; render(); });
+  $('mixes').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { st.mix = b.dataset.m; render(); } });
+  $('lfs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { st.lf = +b.dataset.v; render(); } });
+  $('reset').addEventListener('click', function () { st = { mw: 2289.9, lf: 70, mix: 'pipeline2030' }; render(); });
+  document.addEventListener('gc:lang', render);
+  render();
+})();
+</script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
